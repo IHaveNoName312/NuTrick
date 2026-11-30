@@ -174,7 +174,7 @@ const backupCode = extract("function isRecord(value)", "function load()");
 const loadCode = extract("function load()", "function rollbackUnsavedState()");
 const saveCode = extract("function rollbackUnsavedState()", "let tacoReady=false;");
 const parserCode = extract("function parse(text)", "let pending=null;");
-new vm.Script("const seed=[]; const BACKUP_FORMAT_VERSION=1; const CURRENT_SCHEMA_VERSION=1; const STORAGE_KEY='nutrick-v1'; const RECOVERY_PREFIX='nutrick-recovery-v1-'; const RECOVERY_POINTER_KEY='nutrick-recovery-latest-v1'; const PREIMPORT_KEY='nutrick-pre-import-v1'; const PREIMPORT_ALT_KEY='nutrick-pre-import-alt-v1'; const PREMIGRATION_KEY='nutrick-pre-migration-v1'; let storageWriteBlocked=false; let recoveryRaw=null; let migrationBackupRaw=null; let storageRecoveryMessage=''; let tacoCatalog=[]; let lastSavedRaw=JSON.stringify(st); let lastStorageRaw=null;\n" + backupCode + "\n" + loadCode + "\n" + saveCode + "\n" + normalizeCode + "\n" + offCode + "\n" + portionCode + "\n" + diaryCode + "\n" + rescaleCode + "\n" + findMealFoodCode + "\n" + parserCode + "\nthis.parseForTest = parse; this.calcForTest = calc; this.rescaleMealItemSnapshotForTest = rescaleMealItemSnapshot; this.findFoodForMealItemForTest = findFoodForMealItem; this.formatQuantityForTest = formatQuantity; this.householdPortionsForTest = householdPortionsFor; this.isCatalogFoodForTest = isCatalogFood; this.matchHouseholdMeasureForTest = matchHouseholdMeasure; this.mapOFFForTest = mapOFFProduct; this.mapOFFResponseForTest = mapOFFResponse; this.sumForTest = sum; this.formatNutrientTotalForTest = formatNutrientTotal; this.formatGoalTotalForTest = formatGoalTotal; this.validateStateForTest = validateStateShape; this.unwrapBackupForTest = unwrapAndValidateBackup; this.commitImportForTest = commitImportedBackup; this.restorePreImportForTest = restorePreImportBackup; this.loadStateForTest = load; this.getRollbackRawForTest = getPreImportBackupRaw; this.getRecoveryRawForTest = () => recoveryRaw; this.saveForTest = save; this.setStorageProtectionForTest = value => { storageWriteBlocked=value; }; this.setStorageSnapshotForTest = value => { lastStorageRaw=value; }; this.createDefaultStateForTest = createDefaultState; this.setTacoCatalogForTest = value => { tacoCatalog=value; }; this.refreshSavedSnapshotForTest = () => { lastSavedRaw=JSON.stringify(persistedState(st)); }; this.persistedStateForTest = persistedState; this.getMigrationBackupForTest = () => migrationBackupRaw; this.isStorageBlockedForTest = () => storageWriteBlocked; this.groupMealsByDateForTest = groupMealsByDate; this.sortRecordsByDateNewestFirstForTest = sortRecordsByDateNewestFirst; this.removeMealByIdForTest = removeMealById; this.formatDiaryDateForTest = formatDiaryDate; this.createRecordIdForTest = createRecordId;").runInContext(testContext);
+new vm.Script("const seed=[]; const BACKUP_FORMAT_VERSION=1; const CURRENT_SCHEMA_VERSION=1; const STORAGE_KEY='nutrick-v1'; const RECOVERY_PREFIX='nutrick-recovery-v1-'; const RECOVERY_POINTER_KEY='nutrick-recovery-latest-v1'; const PREIMPORT_KEY='nutrick-pre-import-v1'; const PREIMPORT_ALT_KEY='nutrick-pre-import-alt-v1'; const PREMIGRATION_KEY='nutrick-pre-migration-v1'; let storageWriteBlocked=false; let recoveryRaw=null; let migrationBackupRaw=null; let storageRecoveryMessage=''; let tacoCatalog=[]; let lastSavedRaw=JSON.stringify(st); let lastStorageRaw=null;\n" + backupCode + "\n" + loadCode + "\n" + saveCode + "\n" + normalizeCode + "\n" + offCode + "\n" + portionCode + "\n" + diaryCode + "\n" + rescaleCode + "\n" + findMealFoodCode + "\n" + parserCode + "\nthis.parseForTest = parse; this.calcForTest = calc; this.rescaleMealItemSnapshotForTest = rescaleMealItemSnapshot; this.findFoodForMealItemForTest = findFoodForMealItem; this.formatQuantityForTest = formatQuantity; this.householdPortionsForTest = householdPortionsFor; this.isCatalogFoodForTest = isCatalogFood; this.matchHouseholdMeasureForTest = matchHouseholdMeasure; this.mapOFFForTest = mapOFFProduct; this.mapOFFResponseForTest = mapOFFResponse; this.sumForTest = sum; this.formatNutrientTotalForTest = formatNutrientTotal; this.formatGoalTotalForTest = formatGoalTotal; this.validateStateForTest = validateStateShape; this.unwrapBackupForTest = unwrapAndValidateBackup; this.commitImportForTest = commitImportedBackup; this.restorePreImportForTest = restorePreImportBackup; this.loadStateForTest = load; this.getRollbackRawForTest = getPreImportBackupRaw; this.getRecoveryRawForTest = () => recoveryRaw; this.saveForTest = save; this.setStorageProtectionForTest = value => { storageWriteBlocked=value; }; this.setStorageSnapshotForTest = value => { lastStorageRaw=value; }; this.createDefaultStateForTest = createDefaultState; this.setTacoCatalogForTest = value => { tacoCatalog=value; }; this.refreshSavedSnapshotForTest = () => { lastSavedRaw=JSON.stringify(persistedState(st)); }; this.persistedStateForTest = persistedState; this.getMigrationBackupForTest = () => migrationBackupRaw; this.isStorageBlockedForTest = () => storageWriteBlocked; this.groupMealsByDateForTest = groupMealsByDate; this.sortRecordsByDateNewestFirstForTest = sortRecordsByDateNewestFirst; this.removeMealByIdForTest = removeMealById; this.formatDiaryDateForTest = formatDiaryDate; this.createRecordIdForTest = createRecordId; this.favoriteFromMealForTest = favoriteFromMeal; this.mealFromFavoriteForTest = mealFromFavorite;").runInContext(testContext);
 const parseForTest = testContext.parseForTest;
 const deterministicParserKnown = parseForTest("150 g arroz cozido");
 if (deterministicParserKnown.items.length !== 1 || deterministicParserKnown.questions.length !== 0 ||
@@ -219,6 +219,8 @@ const sortRecordsByDateNewestFirstForTest = testContext.sortRecordsByDateNewestF
 const removeMealByIdForTest = testContext.removeMealByIdForTest;
 const formatDiaryDateForTest = testContext.formatDiaryDateForTest;
 const createRecordIdForTest = testContext.createRecordIdForTest;
+const favoriteFromMealForTest = testContext.favoriteFromMealForTest;
+const mealFromFavoriteForTest = testContext.mealFromFavoriteForTest;
 
 const groupedHistory = groupMealsByDateForTest([
   { id: "older-lunch", date: "2026-11-25", items: [] },
@@ -632,6 +634,26 @@ const historicalRiceSnapshot = {
   source: "TACO antiga",
   sourceStatus: "taco"
 };
+const favoriteSourceMeal = {
+  id: "meal-favorite-source",
+  type: "Almoço",
+  items: [{ ...historicalRiceSnapshot }]
+};
+const favoriteSnapshot = favoriteFromMealForTest(favoriteSourceMeal, "favorite-test");
+if (favoriteSnapshot.name !== "Almoço · Arroz cozido" ||
+    favoriteSnapshot.sourceMealId !== "meal-favorite-source" ||
+    favoriteSnapshot.items[0] === favoriteSourceMeal.items[0] ||
+    favoriteSnapshot.items[0].kcal !== 120) {
+  throw new Error("Saving a favorite must create a named independent copy of the meal's nutrition snapshot");
+}
+const reusedFavoriteMeal = mealFromFavoriteForTest(favoriteSnapshot, "meal-reused", "2026-11-30");
+if (reusedFavoriteMeal.id !== "meal-reused" || reusedFavoriteMeal.date !== "2026-11-30" ||
+    reusedFavoriteMeal.type !== favoriteSourceMeal.type ||
+    reusedFavoriteMeal.items[0] === favoriteSnapshot.items[0] ||
+    reusedFavoriteMeal.items[0].kcal !== 120 ||
+    reusedFavoriteMeal.items[0].source !== "TACO antiga") {
+  throw new Error("Registering a favorite must copy its original nutrition snapshot without changing the saved favorite");
+}
 const doubledHistoricalRice = rescaleMealItemSnapshotForTest(historicalRiceSnapshot, 200, null, null);
 if (doubledHistoricalRice.kcal !== 240 || doubledHistoricalRice.protein !== 4.2 ||
     doubledHistoricalRice.carbs !== 51 || doubledHistoricalRice.fiber !== null ||
@@ -693,19 +715,25 @@ const validBackupState = {
   }],
   measures: [{ date: "2026-11-26", weight: 75, waist: null }],
   water: [{ date: "2026-11-26", ml: 500 }],
-  portions: { "taco-488": { amount: 50, name: "ovo" } }
+  portions: { "taco-488": { amount: 50, name: "ovo" } },
+  favorites: [favoriteSnapshot]
 };
+const invalidFavoriteState = { ...validBackupState, favorites: [{ ...favoriteSnapshot, name: "" }] };
+if (validateStateForTest(invalidFavoriteState) === null) {
+  throw new Error("A favorite without a valid name must be rejected before backup or persistence");
+}
 if (validateStateForTest(validBackupState) !== null) {
   throw new Error("A valid current NuTrick state should pass backup validation");
 }
 const legacyBackup = { ...validBackupState };
 delete legacyBackup.portions;
+delete legacyBackup.favorites;
 const numericLegacyMeal = { ...validBackupState, meals: [{ ...validBackupState.meals[0], id: 1790000000000 }] };
 if (validateStateForTest(numericLegacyMeal) !== null) {
   throw new Error("Legacy numeric meal identifiers should remain importable");
 }
 const preparedLegacy = unwrapBackupForTest(legacyBackup);
-if (!preparedLegacy.legacy || !preparedLegacy.state.portions || Object.keys(preparedLegacy.state.portions).length !== 0 || preparedLegacy.state.schemaVersion !== 1) {
+if (!preparedLegacy.legacy || !preparedLegacy.state.portions || Object.keys(preparedLegacy.state.portions).length !== 0 || !Array.isArray(preparedLegacy.state.favorites) || preparedLegacy.state.favorites.length !== 0 || preparedLegacy.state.schemaVersion !== 1) {
   throw new Error("Legacy backups without custom portions should be accepted and normalized");
 }
 const envelopeBackup = unwrapBackupForTest({
@@ -746,7 +774,7 @@ if (imported.legacy || fakeStorage.getItem("nutrick-pre-import-v1") !== currentR
 }
 const importedState = JSON.parse(fakeStorage.getItem("nutrick-v1"));
 if (importedState.measures.length !== 2 || importedState.meals.length !== 2 ||
-    importedState.water.length !== 2 || importedState.schemaVersion !== 1 ||
+    importedState.water.length !== 2 || importedState.favorites?.[0]?.items?.[0]?.kcal !== 120 || importedState.schemaVersion !== 1 ||
     importedState.meals.find(meal => meal.id === "meal-2026-11-24")?.items[0]?.name !== "Alimento fora do catálogo") {
   throw new Error("Validated import should persist the new state");
 }
@@ -1310,16 +1338,16 @@ const workerContext = vm.createContext({
   fetch: request => workerFetch(request)
 });
 new vm.Script(serviceWorker, { filename: "NuTrick-service-worker.js" }).runInContext(workerContext);
-if (!serviceWorker.includes('nutrick-v0.6.23-cache')) {
+if (!serviceWorker.includes('nutrick-v0.6.24-cache')) {
   throw new Error("Service worker cache version must be bumped when the app shell changes");
 }
 let installWait = null;
 workerListeners.get("install")({ waitUntil(promise) { installWait = promise; } });
 await installWait;
-if (!skipWaitingCalled || !workerCacheData.has("nutrick-v0.6.23-cache")) {
+if (!skipWaitingCalled || !workerCacheData.has("nutrick-v0.6.24-cache")) {
   throw new Error("Service worker install must precache the app shell before activation");
 }
-const installedEntries = workerCacheData.get("nutrick-v0.6.23-cache");
+const installedEntries = workerCacheData.get("nutrick-v0.6.24-cache");
 for (const path of ["index.html", "manifest.webmanifest", "data/taco.json"]) {
   if (![...installedEntries.keys()].some(key => key.endsWith("/" + path))) {
     throw new Error("Offline app shell is missing a required asset: " + path);
@@ -1345,7 +1373,7 @@ async function dispatchWorkerFetch(request) {
 const appRequest = { method: "GET", url: appScope + "index.html", mode: "navigate" };
 const onlineResponse = await dispatchWorkerFetch(appRequest);
 if (!onlineResponse || onlineResponse.body !== "network response" ||
-    (await workerCaches.open("nutrick-v0.6.23-cache")).match(appRequest) === null) {
+    (await workerCaches.open("nutrick-v0.6.24-cache")).match(appRequest) === null) {
   throw new Error("Successful online responses must be cached for later offline use");
 }
 workerFetch = async () => { throw new Error("Simulated offline network"); };
