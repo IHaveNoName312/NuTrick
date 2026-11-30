@@ -749,10 +749,12 @@ function render(){
 function renderFavorites(){
   const favorites=Array.isArray(st.favorites)?st.favorites:[];
   $('#favoriteCount').textContent=favorites.length;
-  $('#favoritesList').innerHTML=favorites.length?favorites.map(favorite=>{
+  const list=$('#favoritesList');
+  list.classList.toggle('empty',favorites.length===0);
+  list.innerHTML=favorites.length?favorites.map(favorite=>{
     const total=sum(favorite.items);
     return '<div class="meal favorite-meal"><div class="titleRow"><b>'+esc(favorite.name)+'</b><span class="right">'+formatNutrientTotal(total,'kcal','kcal')+'</span></div><small>'+esc(favorite.type)+' · '+favorite.items.map(item=>esc(item.name)+' ('+esc(formatQuantity(item))+')').join(' · ')+'</small><div class="pillrow"><span class="pill">P '+formatNutrientTotal(total,'protein','g')+'</span><span class="pill">C '+formatNutrientTotal(total,'carbs','g')+'</span><span class="pill">G '+formatNutrientTotal(total,'fat','g')+'</span></div><div class="row favorite-actions"><button class="smallbtn" data-use-favorite="'+esc(favorite.id)+'">Registrar hoje</button><button class="smallbtn danger" data-remove-favorite="'+esc(favorite.id)+'">Remover</button></div></div>';
-  }).join(''):'<div class="empty">Nenhuma refeição favorita ainda. No Diário ou em Hoje, toque em ☆ Favoritar em uma refeição registrada.</div>';
+  }).join(''):'Nenhuma refeição favorita ainda. No Diário ou em Hoje, toque em ☆ Favoritar em uma refeição registrada.';
 }
 function saveMealAsFavorite(id){
   const meal=st.meals.find(entry=>String(entry.id)===String(id));
