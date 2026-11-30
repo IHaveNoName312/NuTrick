@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>NuTrick</title>
 <style>
-:root{--bg:#f5f8f5;--card:#fff;--ink:#1e3025;--muted:#78877e;--line:#e5ece6;--green:#218356;--pale:#e8f4eb;--blue:#4b88bd;--amber:#b57a24;--shadow:0 8px 28px #1b39200c;--header-bg:#f5f8f5ed;--tabs-bg:#ffffffed;--input-bg:#fff;--entry-bg:#fbfffc;--track-bg:#eaf0eb;--pill-bg:#f0f4f0;--status-bg:#fff4df;--status-ink:#815d23;--suggest-line:#b7d5c0;--danger:#b44e4a;--overlay:rgba(16,37,27,.55);color-scheme:light}[data-theme="dark"]{--bg:#101713;--card:#18231c;--ink:#e7efe9;--muted:#9aa99f;--line:#2b3a30;--green:#4fc28a;--pale:#20392b;--blue:#79b6e6;--amber:#e0b05b;--shadow:0 8px 28px #0000003b;--header-bg:#101713ed;--tabs-bg:#18231ced;--input-bg:#121b16;--entry-bg:#1a2920;--track-bg:#2a382f;--pill-bg:#222e26;--status-bg:#3c3020;--status-ink:#f0c878;--suggest-line:#456850;--danger:#ef8a82;--overlay:rgba(0,0,0,.68);color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:780px;margin:auto;padding:0 15px 100px}.top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--header-bg);backdrop-filter:blur(12px);z-index:4}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center}.sub{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:-3px}.date{font-size:11px;color:var(--muted)}h1{font-size:27px;letter-spacing:-.8px;margin:2px 0 16px}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);margin:0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.green{background:linear-gradient(135deg,#176d47,#268b5d);color:white;border:0}.big{font-size:36px;font-weight:800;letter-spacing:-1px}.muted{color:var(--muted);font-size:11px}.green .muted{color:#dcefe3}.track{height:8px;background:var(--track-bg);border-radius:20px;overflow:hidden;margin:9px 0}.green .track{background:#ffffff38}.fill{height:100%;background:var(--green);border-radius:20px}.green .fill{background:white}.macro{margin:10px 0}.macroline{display:flex;justify-content:space-between;font-size:11px}.macroline b{font-variant-numeric:tabular-nums}.water{display:flex;justify-content:space-between;align-items:center;gap:8px}.water button,.soft{border:0;background:var(--pale);color:var(--green);padding:8px 10px;border-radius:10px;font-weight:700;font-size:11px}.titleRow{display:flex;justify-content:space-between;align-items:center;gap:8px}.titleRow h2,.card h2{font-size:15px;margin:0 0 9px}.badge{border-radius:99px;background:var(--pale);padding:5px 9px;color:var(--green);font-size:10px;font-weight:800}.entry{border-color:var(--line);background:var(--entry-bg)}textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;background:var(--input-bg);color:var(--ink)}textarea{resize:vertical;min-height:100px;line-height:1.5}.field{font-size:11px;font-weight:750;display:block;margin:12px 0 6px}.row{display:flex;align-items:center;gap:8px}.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:white;font-weight:800;padding:13px;margin-top:11px}.smallbtn{border:0;border-radius:10px;background:var(--pale);color:var(--green);font-weight:750;padding:8px 10px;font-size:11px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:var(--tabs-bg);border-top:1px solid var(--line);backdrop-filter:blur(14px);max-width:780px;margin:auto}.tab{border:0;background:none;color:var(--muted);font-size:10px;padding:4px}.tab span{display:block;font-size:20px}.tab.active{color:var(--green);font-weight:800}.screen{display:none;padding-top:22px}.screen.active{display:block}.meal{padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal strong{font-size:12px}.meal small{display:block;color:var(--muted);font-size:10px}.right{float:right;font-size:12px;font-weight:800}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:14px}.pillrow{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:10px;color:var(--muted);background:var(--pill-bg);padding:6px 9px;border-radius:20px}.metric{font-size:24px;font-weight:800}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid label{font-size:10px;color:var(--muted);font-weight:700}.formgrid input{margin-top:4px}.result{border-top:1px solid var(--line);padding:11px 0;display:flex;justify-content:space-between;gap:8px;font-size:12px}.result small{display:block;color:var(--muted);font-size:10px}.status{padding:10px;border-radius:12px;font-size:11px;background:var(--status-bg);color:var(--status-ink);margin-bottom:10px}.status.ok{background:var(--pale);color:var(--green)}.notice{font-size:10px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#173f2b;color:white;padding:10px 15px;border-radius:30px;font-size:11px;display:none;z-index:20}.toast.show{display:block}.hidden{display:none!important}.suggest{border:1px dashed var(--suggest-line);border-radius:12px;padding:10px;margin-top:10px;font-size:11px}.danger{color:var(--danger)}
+:root{--bg:#f5f8f5;--card:#fff;--ink:#1e3025;--muted:#78877e;--line:#e5ece6;--green:#218356;--pale:#e8f4eb;--blue:#4b88bd;--amber:#b57a24;--shadow:0 8px 28px #1b39200c;--header-bg:#f5f8f5ed;--tabs-bg:#ffffffed;--input-bg:#fff;--entry-bg:#fbfffc;--track-bg:#eaf0eb;--pill-bg:#f0f4f0;--status-bg:#fff4df;--status-ink:#815d23;--suggest-line:#b7d5c0;--danger:#b44e4a;--overlay:rgba(16,37,27,.55);color-scheme:light}[data-theme="dark"]{--bg:#101713;--card:#18231c;--ink:#e7efe9;--muted:#9aa99f;--line:#2b3a30;--green:#4fc28a;--pale:#20392b;--blue:#79b6e6;--amber:#e0b05b;--shadow:0 8px 28px #0000003b;--header-bg:#101713ed;--tabs-bg:#18231ced;--input-bg:#121b16;--entry-bg:#1a2920;--track-bg:#2a382f;--pill-bg:#222e26;--status-bg:#3c3020;--status-ink:#f0c878;--suggest-line:#456850;--danger:#ef8a82;--overlay:rgba(0,0,0,.68);color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:780px;margin:auto;padding:0 15px 100px}.top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--header-bg);backdrop-filter:blur(12px);z-index:4}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center}.sub{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:-3px}.date{font-size:11px;color:var(--muted)}h1{font-size:27px;letter-spacing:-.8px;margin:2px 0 16px}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);margin:0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.green{background:linear-gradient(135deg,#176d47,#268b5d);color:white;border:0}.big{font-size:36px;font-weight:800;letter-spacing:-1px}.muted{color:var(--muted);font-size:11px}.green .muted{color:#dcefe3}.track{height:8px;background:var(--track-bg);border-radius:20px;overflow:hidden;margin:9px 0}.green .track{background:#ffffff38}.fill{height:100%;background:var(--green);border-radius:20px}.green .fill{background:white}.macro{margin:10px 0}.macroline{display:flex;justify-content:space-between;font-size:11px}.macroline b{font-variant-numeric:tabular-nums}.water{display:flex;justify-content:space-between;align-items:center;gap:8px}.water button,.soft{border:0;background:var(--pale);color:var(--green);padding:8px 10px;border-radius:10px;font-weight:700;font-size:11px}.titleRow{display:flex;justify-content:space-between;align-items:center;gap:8px}.titleRow h2,.card h2{font-size:15px;margin:0 0 9px}.badge{border-radius:99px;background:var(--pale);padding:5px 9px;color:var(--green);font-size:10px;font-weight:800}.entry{border-color:var(--line);background:var(--entry-bg)}textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;background:var(--input-bg);color:var(--ink)}textarea{resize:vertical;min-height:100px;line-height:1.5}.field{font-size:11px;font-weight:750;display:block;margin:12px 0 6px}.row{display:flex;align-items:center;gap:8px}.primary{width:100%;border:0;border-radius:12px;background:var(--green);color:white;font-weight:800;padding:13px;margin-top:11px}.smallbtn{border:0;border-radius:10px;background:var(--pale);color:var(--green);font-weight:750;padding:8px 10px;font-size:11px}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:8;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:var(--tabs-bg);border-top:1px solid var(--line);backdrop-filter:blur(14px);max-width:780px;margin:auto}.tab{border:0;background:none;color:var(--muted);font-size:10px;padding:4px}.tab span{display:block;font-size:20px}.tab.active{color:var(--green);font-weight:800}.screen{display:none;padding-top:22px}.screen.active{display:block}.meal{padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal strong{font-size:12px}.meal small{display:block;color:var(--muted);font-size:10px}.right{float:right;font-size:12px;font-weight:800}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:14px}.pillrow{display:flex;gap:7px;flex-wrap:wrap}.pill{font-size:10px;color:var(--muted);background:var(--pill-bg);padding:6px 9px;border-radius:20px}.metric{font-size:24px;font-weight:800}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid label{font-size:10px;color:var(--muted);font-weight:700}.formgrid input{margin-top:4px}.result{border-top:1px solid var(--line);padding:11px 0;display:flex;justify-content:space-between;gap:8px;font-size:12px}.result small{display:block;color:var(--muted);font-size:10px}.status{padding:10px;border-radius:12px;font-size:11px;background:var(--status-bg);color:var(--status-ink);margin-bottom:10px}.status.ok{background:var(--pale);color:var(--green)}.notice{font-size:10px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#173f2b;color:white;padding:10px 15px;border-radius:30px;font-size:11px;display:none;z-index:20}.toast.show{display:block}.hidden{display:none!important}.suggest{border:1px dashed var(--suggest-line);border-radius:12px;padding:10px;margin-top:10px;font-size:11px}.danger{color:var(--danger)}.favorite-actions{margin-top:10px;flex-wrap:wrap}.favorite-meal .pillrow{margin-top:9px}.smallbtn:disabled{opacity:.6;cursor:default}
 
 /* Layout responsivo dos resultados ao selecionar unidades */
 #results .result,#editFoodResults .result{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-width:0}
@@ -52,6 +52,8 @@
 </section>
 <section id="s-diario" class="screen"><p class="eyebrow">SEU HISTÓRICO</p><h1>Diário alimentar</h1><article class="card"><div class="grid"><div><span class="muted">Refeições registradas</span><div class="metric" id="diaryMealCount">0</div></div><div><span class="muted">Dias com registros</span><div class="metric" id="diaryDayCount">0</div></div></div></article><article class="card" id="diaryList"></article></section>
 
+<section id="s-favoritos" class="screen"><p class="eyebrow">SUAS COMBINAÇÕES</p><h1>Refeições favoritas</h1><article class="card"><div class="titleRow"><h2>Salvas para reutilizar</h2><span class="badge" id="favoriteCount">0</span></div><p class="notice">Guarde refeições que você costuma repetir. Ao registrar uma favorita, o NuTrick copia os valores nutricionais salvos originalmente, sem recalcular ou alterar o histórico.</p><div id="favoritesList" class="empty">Nenhuma refeição favorita ainda.</div></article></section>
+
 <section id="s-alimentos" class="screen"><p class="eyebrow">BASE NUTRICIONAL</p><h1>Alimentos</h1>
 <article class="card"><label class="field" for="foodMealType">Registrar os alimentos como</label><select id="foodMealType"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Outra refeição</option></select><label class="field">Pesquisar na base TACO e nos seus alimentos</label><input id="search" placeholder="Ex.: leite, banana, arroz"><label class="field" for="foodCategoryFilter">Filtrar por categoria</label><select id="foodCategoryFilter"><option value="">Todas as categorias</option></select><div id="foodSearchCount" class="notice" aria-live="polite"></div><div id="results"></div><div id="foodSelection"></div></article>
 <article class="card"><h2>Buscar produto por marca ou nome</h2><p class="notice">Consulta colaborativa ao Open Food Facts. Confira o rótulo antes de registrar.</p><form id="offSearchForm"><label class="field">Produto ou marca</label><input name="query" placeholder="Ex.: Wickbold pão de forma" required><button class="primary">Buscar no Open Food Facts</button></form><div id="offResults"></div><div class="divider"></div><form id="barcodeForm"><label class="field">Ou consultar código de barras</label><input name="barcode" inputmode="numeric" placeholder="Digite o código de barras" required><button class="soft">Consultar produto</button></form></article>
@@ -59,7 +61,7 @@
 <p class="notice">A base local inicial contém alimentos selecionados da TACO 4ª edição (NEPA/UNICAMP, 2011). Produtos industrializados vêm do Open Food Facts e podem conter dados incompletos ou informados por colaboradores.</p></section>
 <section id="s-evolucao" class="screen"><p class="eyebrow">ACOMPANHAMENTO</p><h1>Sua evolução</h1><article class="card"><h2>Registrar medidas</h2><form id="measureForm" class="formgrid"><label>Peso (kg)<input name="weight" type="number" step=".1" min="1" placeholder="75"></label><label>Cintura (cm)<input name="waist" type="number" step=".1" min="1"></label><button class="primary span">Salvar medida</button></form></article><article class="card"><h2>Histórico</h2><div id="measures"></div></article><article class="card"><h2>Metas</h2><form id="goalsForm" class="formgrid"><label>Calorias<input name="kcal" type="number" value="2250"></label><label>Proteínas<input name="protein" type="number" value="160"></label><label>Carboidratos<input name="carbs" type="number" value="265"></label><label>Gorduras<input name="fat" type="number" value="60"></label><label>Fibras<input name="fiber" type="number" value="30"></label><label>Água (ml)<input name="water" type="number" value="2700"></label><button class="primary span">Atualizar metas</button></form></article><article class="card"><h2>Dados e privacidade</h2><p class="notice">Os registros ficam neste navegador. Exporte cópias de segurança regularmente.</p><div class="row"><button class="soft" id="export">Exportar backup</button><label class="soft">Importar backup<input id="import" type="file" accept="application/json,.json" hidden></label></div><p class="notice">Ao importar um backup, uma cópia local dos dados atuais será mantida para que você possa voltar atrás.</p><div id="recoveryNotice" class="status hidden" role="status"></div><button class="soft hidden" id="downloadRecovery" type="button">Baixar arquivo original preservado</button><button class="soft hidden" id="downloadPreMigration" type="button">Baixar cópia anterior à migração</button><button class="soft hidden" id="restorePreImport" type="button">Restaurar dados anteriores à última importação</button></article></section>
 </div>
-<nav class="tabs"><button class="tab active" data-tab="hoje"><span>⌂</span>Hoje</button><button class="tab" data-tab="diario"><span>▤</span>Diário</button><button class="tab" data-tab="alimentos"><span>⌕</span>Alimentos</button><button class="tab" data-tab="evolucao"><span>↗</span>Evolução</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="hoje"><span>⌂</span>Hoje</button><button class="tab" data-tab="diario"><span>▤</span>Diário</button><button class="tab" data-tab="favoritos"><span>★</span>Favoritos</button><button class="tab" data-tab="alimentos"><span>⌕</span>Alimentos</button><button class="tab" data-tab="evolucao"><span>↗</span>Evolução</button></nav>
 <div id="toast" class="toast"></div><div id="analysis" class="hidden" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="analysisTitle" style="position:fixed;inset:0;z-index:30;background:var(--overlay);padding:18px;overflow:auto"><div style="background:var(--card);color:var(--ink);border-radius:18px;padding:18px;width:min(560px,100%);margin:7vh auto;max-height:85vh;overflow:auto"><div class="titleRow"><h2 id="analysisTitle">Análise da refeição</h2><button class="smallbtn" id="close" type="button">Fechar</button></div><div id="analysisBody"></div></div></div>
 <div id="mealEditor" class="hidden" role="dialog" aria-hidden="true" aria-modal="true" aria-labelledby="mealEditorTitle" style="position:fixed;inset:0;z-index:31;background:var(--overlay);padding:18px;overflow:auto">
   <div style="background:var(--card);color:var(--ink);border-radius:18px;padding:18px;width:min(620px,100%);margin:4vh auto;max-height:92vh;overflow:auto">
@@ -146,7 +148,7 @@ function isValidDate(value){
   return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value;
 }
 function createDefaultState(){
-  return {schemaVersion:CURRENT_SCHEMA_VERSION,goals:{kcal:2250,protein:160,carbs:265,fat:60,fiber:30,water:2700},foods:seed,meals:[],measures:[],water:[],portions:{}};
+  return {schemaVersion:CURRENT_SCHEMA_VERSION,goals:{kcal:2250,protein:160,carbs:265,fat:60,fiber:30,water:2700},foods:seed,meals:[],favorites:[],measures:[],water:[],portions:{}};
 }
 function isCatalogFood(food){
   return Boolean(food&&typeof food.id==='string'&&(food.id.startsWith('taco-')||food.id.startsWith('tbca-')));
@@ -198,6 +200,25 @@ function validateStateShape(value){
       }
     }
   }
+  if(value.favorites!==undefined&&!Array.isArray(value.favorites))return 'As refeições favoritas estão em formato inválido.';
+  const favorites=value.favorites||[];
+  if(favorites.length>2000)return 'O backup contém refeições favoritas demais.';
+  const favoriteIds=new Set();
+  for(let i=0;i<favorites.length;i++){
+    const favorite=favorites[i];
+    if(!isRecord(favorite)||typeof favorite.id!=='string'||!favorite.id.trim()||
+       typeof favorite.name!=='string'||!favorite.name.trim()||favorite.name.length>120||
+       typeof favorite.type!=='string'||!favorite.type.trim()||!Array.isArray(favorite.items)||
+       favorite.items.length===0||favorite.items.length>500)return 'A refeição favorita '+(i+1)+' tem nome, tipo ou itens inválidos.';
+    if(favoriteIds.has(favorite.id))return 'Há refeições favoritas duplicadas com o mesmo identificador.';
+    favoriteIds.add(favorite.id);
+    if(favorite.sourceMealId!==undefined&&typeof favorite.sourceMealId!=='string'&&typeof favorite.sourceMealId!=='number')return 'A origem de uma refeição favorita é inválida.';
+    for(let j=0;j<favorite.items.length;j++){
+      const item=favorite.items[j];
+      if(!isRecord(item)||typeof item.name!=='string'||!item.name.trim()||typeof item.qty!=='number'||!Number.isFinite(item.qty)||item.qty<=0||!['g','ml','un'].includes(item.unit))return 'O item '+(j+1)+' da refeição favorita '+favorite.name+' é inválido.';
+      for(const key of ['kcal','protein','carbs','fat','fiber','sodium'])if(item[key]!==undefined&&item[key]!==null&&!isFiniteNonNegative(item[key]))return 'O nutriente "'+key+'" de um item da refeição favorita é inválido.';
+    }
+  }
   for(let i=0;i<value.measures.length;i++){
     const measure=value.measures[i];
     if(!isRecord(measure)||!isValidDate(measure.date))return 'O registro de medidas '+(i+1)+' tem data ou estrutura inválida.';
@@ -221,7 +242,7 @@ function migrateState(value){
   let version=value.schemaVersion===undefined?0:value.schemaVersion;
   if(!Number.isSafeInteger(version)||version<0)throw new Error('A versão interna dos dados é inválida.');
   if(version>CURRENT_SCHEMA_VERSION)throw new Error('Os dados foram criados por uma versão mais recente do NuTrick. Atualize o aplicativo antes de continuar.');
-  let migrated={...value,portions:isRecord(value.portions)?{...value.portions}:{}};
+  let migrated={...value,portions:isRecord(value.portions)?{...value.portions}:{},favorites:Array.isArray(value.favorites)?value.favorites:[]};
   while(version<CURRENT_SCHEMA_VERSION){
     if(version===0){
       // v0 already has the current fields; v1 records that its structure is now explicit.
@@ -686,6 +707,17 @@ function createRecordId(prefix,records,timestamp=Date.now()){
   while(existing.has(candidate))candidate=base+'-'+suffix++;
   return candidate;
 }
+function favoriteFromMeal(meal,id){
+  if(!meal||!Array.isArray(meal.items)||!meal.items.length)throw new Error('A refeição precisa ter alimentos antes de ser salva como favorita.');
+  const items=meal.items.map(item=>({...item}));
+  const summary=items.slice(0,2).map(item=>item.name).join(' + ')+(items.length>2?' + '+(items.length-2)+' item(ns)':'');
+  return {id,name:(String(meal.type)+' · '+summary).slice(0,100),type:String(meal.type),items,sourceMealId:String(meal.id)};
+}
+function mealFromFavorite(favorite,id,date){
+  if(!favorite||!Array.isArray(favorite.items)||!favorite.items.length)throw new Error('Esta refeição favorita não possui itens válidos.');
+  const items=favorite.items.map(item=>({...item}));
+  return {id,date,type:favorite.type,items,raw:items.map(item=>formatQuantity(item)+' de '+item.name).join(', ')};
+}
 function todayMeals(){return st.meals.filter(m=>m.date===today())}
 function render(){
   let ms=todayMeals(),t=sum(ms.flatMap(m=>m.items)),g=st.goals,w=st.water.filter(x=>x.date===today()).reduce((a,x)=>a+x.ml,0);
@@ -711,11 +743,50 @@ function render(){
     return '<section class="diary-day"><div class="diary-day-head"><div><div class="diary-day-title">'+esc(formatDiaryDate(day.date))+'</div><small class="muted">'+day.meals.length+' '+mealLabel+'</small></div><div class="diary-day-total"><b>'+formatNutrientTotal(dailyTotal,'kcal','kcal')+'</b><small>Proteínas: '+formatNutrientTotal(dailyTotal,'protein','g')+'</small></div></div>'+day.meals.map(mealHtml).join('')+'</section>';
   }).join('')||'<div class="empty">Sem registros.</div>';
   $('#measures').innerHTML=sortRecordsByDateNewestFirst(st.measures).map(m=>'<div class="meal"><b>'+esc(formatDiaryDate(m.date))+'</b><small>Peso: '+(m.weight||'--')+' kg · Cintura: '+(m.waist||'--')+' cm</small></div>').join('')||'<div class="empty">Sem medidas.</div>';
+  renderFavorites();
   suggest();
+}
+function renderFavorites(){
+  const favorites=Array.isArray(st.favorites)?st.favorites:[];
+  $('#favoriteCount').textContent=favorites.length;
+  $('#favoritesList').innerHTML=favorites.length?favorites.map(favorite=>{
+    const total=sum(favorite.items);
+    return '<div class="meal favorite-meal"><div class="titleRow"><b>'+esc(favorite.name)+'</b><span class="right">'+formatNutrientTotal(total,'kcal','kcal')+'</span></div><small>'+esc(favorite.type)+' · '+favorite.items.map(item=>esc(item.name)+' ('+esc(formatQuantity(item))+')').join(' · ')+'</small><div class="pillrow"><span class="pill">P '+formatNutrientTotal(total,'protein','g')+'</span><span class="pill">C '+formatNutrientTotal(total,'carbs','g')+'</span><span class="pill">G '+formatNutrientTotal(total,'fat','g')+'</span></div><div class="row favorite-actions"><button class="smallbtn" data-use-favorite="'+esc(favorite.id)+'">Registrar hoje</button><button class="smallbtn danger" data-remove-favorite="'+esc(favorite.id)+'">Remover</button></div></div>';
+  }).join(''):'<div class="empty">Nenhuma refeição favorita ainda. No Diário ou em Hoje, toque em ☆ Favoritar em uma refeição registrada.</div>';
+}
+function saveMealAsFavorite(id){
+  const meal=st.meals.find(entry=>String(entry.id)===String(id));
+  if(!meal)return;
+  st.favorites=Array.isArray(st.favorites)?st.favorites:[];
+  if(st.favorites.some(favorite=>String(favorite.sourceMealId)===String(meal.id))){toast('Esta refeição já está nos favoritos.');return}
+  st.favorites.push(favoriteFromMeal(meal,createRecordId('favorite',st.favorites)));
+  if(!save()){render();return}
+  render();toast('Refeição adicionada aos favoritos.');
+}
+function useFavorite(id){
+  const favorite=(st.favorites||[]).find(entry=>String(entry.id)===String(id));
+  if(!favorite)return;
+  st.meals.push(mealFromFavorite(favorite,createRecordId('meal',st.meals),today()));
+  if(!save()){render();return}
+  render();activateTab('hoje');toast('Refeição favorita registrada no diário de hoje.');
+}
+function removeFavorite(id){
+  const favorite=(st.favorites||[]).find(entry=>String(entry.id)===String(id));
+  if(!favorite||!confirm('Remover "'+favorite.name+'" dos favoritos? O histórico do diário não será alterado.'))return;
+  st.favorites=st.favorites.filter(entry=>String(entry.id)!==String(id));
+  if(!save()){render();return}
+  render();toast('Favorito removido.');
+}
+function activateTab(name){
+  document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(button=>button.classList.remove('active'));
+  $('#s-'+name)?.classList.add('active');
+  document.querySelector('[data-tab="'+name+'"]')?.classList.add('active');
 }
 function mealHtml(m){
   let t=sum(m.items);
-  return '<div class="meal"><b>'+esc(m.type)+'</b><span class="right">'+formatNutrientTotal(t,'kcal','kcal')+'</span><small>'+m.items.map(i=>esc(i.name)+' ('+esc(formatQuantity(i))+')').join(' · ')+'</small><button class="smallbtn" data-edit-meal="'+esc(m.id)+'">Editar</button> <button class="smallbtn" data-delete="'+esc(m.id)+'">Excluir</button></div>';
+  const favoriteSaved=(st.favorites||[]).some(favorite=>String(favorite.sourceMealId)===String(m.id));
+  return '<div class="meal"><b>'+esc(m.type)+'</b><span class="right">'+formatNutrientTotal(t,'kcal','kcal')+'</span><small>'+m.items.map(i=>esc(i.name)+' ('+esc(formatQuantity(i))+')').join(' · ')+'</small><button class="smallbtn" data-edit-meal="'+esc(m.id)+'">Editar</button> <button class="smallbtn" data-save-favorite="'+esc(m.id)+'" '+(favoriteSaved?'disabled title="Esta refeição já está salva"':'')+'>'+(favoriteSaved?'★ Favorita':'☆ Favoritar')+'</button> <button class="smallbtn" data-delete="'+esc(m.id)+'">Excluir</button></div>';
 }
 function findFoodForMealItem(item){
   // An exact ID match is required. A same-name food may be a different product or formulation.
@@ -1051,6 +1122,12 @@ pending.saved=true;render();showAnalysis();toast('Refeição salva no diário.')
 document.addEventListener('click',e=>{
   const editMeal=e.target.closest('[data-edit-meal]');
   if(editMeal)openMealEditor(editMeal.dataset.editMeal);
+  const saveFavoriteButton=e.target.closest('[data-save-favorite]');
+  if(saveFavoriteButton)saveMealAsFavorite(saveFavoriteButton.dataset.saveFavorite);
+  const useFavoriteButton=e.target.closest('[data-use-favorite]');
+  if(useFavoriteButton)useFavorite(useFavoriteButton.dataset.useFavorite);
+  const removeFavoriteButton=e.target.closest('[data-remove-favorite]');
+  if(removeFavoriteButton)removeFavorite(removeFavoriteButton.dataset.removeFavorite);
   const removeEditItem=e.target.closest('[data-edit-remove]');
   if(removeEditItem){editDraft.splice(Number(removeEditItem.dataset.editRemove),1);renderMealEditorItems()}
   const addEditItem=e.target.closest('[data-edit-add]');
@@ -1105,7 +1182,7 @@ document.addEventListener('click',e=>{
     }
   }
   const tab=e.target.closest('[data-tab]');
-  if(tab){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$('#s-'+tab.dataset.tab).classList.add('active');tab.classList.add('active')}
+  if(tab)activateTab(tab.dataset.tab);
   const del=e.target.closest('[data-delete]');
   if(del&&confirm('Excluir esta refeição?')){
     st.meals=removeMealById(st.meals,del.dataset.delete);
