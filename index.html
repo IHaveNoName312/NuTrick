@@ -55,7 +55,7 @@
 <section id="s-favoritos" class="screen"><p class="eyebrow">SUAS COMBINAÇÕES</p><h1>Refeições favoritas</h1><article class="card"><div class="titleRow"><h2>Salvas para reutilizar</h2><span class="badge" id="favoriteCount">0</span></div><p class="notice">Guarde refeições que você costuma repetir. Ao registrar uma favorita, o NuTrick copia os valores nutricionais salvos originalmente, sem recalcular ou alterar o histórico.</p><div id="favoritesList" class="empty">Nenhuma refeição favorita ainda.</div></article></section>
 
 <section id="s-alimentos" class="screen"><p class="eyebrow">BASE NUTRICIONAL</p><h1>Alimentos</h1>
-<article class="card"><label class="field" for="foodMealType">Registrar os alimentos como</label><select id="foodMealType"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Outra refeição</option></select><label class="field">Pesquisar na base TACO e nos seus alimentos</label><input id="search" placeholder="Ex.: leite, banana, arroz"><label class="field" for="foodCategoryFilter">Filtrar por categoria</label><select id="foodCategoryFilter"><option value="">Todas as categorias</option></select><div id="foodSearchCount" class="notice" aria-live="polite"></div><div id="results"></div><div id="foodSelection"></div></article>
+<article class="card"><label class="field" for="foodMealType">Registrar os alimentos como</label><select id="foodMealType"><option>Café da manhã</option><option>Almoço</option><option>Lanche</option><option>Jantar</option><option>Outra refeição</option></select><label class="field">Pesquisar na base TACO, TBCA e nos seus alimentos</label><input id="search" placeholder="Ex.: leite integral, leite UHT, frango grelhado"><p class="notice">Busca por palavras em qualquer ordem. Ex.: “leite integral”, “integral UHT” ou “frango grelhado”.</p><label class="field" for="foodCategoryFilter">Filtrar por categoria</label><select id="foodCategoryFilter"><option value="">Todas as categorias</option></select><div id="foodSearchCount" class="notice" aria-live="polite"></div><div id="results"></div><div id="foodSelection"></div></article>
 <article class="card"><h2>Buscar produto por marca ou nome</h2><p class="notice">Consulta colaborativa ao Open Food Facts. Confira o rótulo antes de registrar.</p><form id="offSearchForm"><label class="field">Produto ou marca</label><input name="query" placeholder="Ex.: Wickbold pão de forma" required><button class="primary">Buscar no Open Food Facts</button></form><div id="offResults"></div><div class="divider"></div><form id="barcodeForm"><label class="field">Ou consultar código de barras</label><input name="barcode" inputmode="numeric" placeholder="Digite o código de barras" required><button class="soft">Consultar produto</button></form></article>
 <article class="card"><h2>Cadastrar alimento manualmente</h2><form id="foodForm" class="formgrid"><label class="span">Nome<input name="name" required></label><label>Referência (g/ml)<input name="base" type="number" value="100" min="0.1" step="0.1" required></label><label>Unidade<select name="unit"><option>g</option><option>ml</option></select></label><label>Calorias<input name="kcal" type="number" min="0" step=".1" required></label><label>Proteínas<input name="protein" type="number" min="0" step=".1" required></label><label>Carboidratos<input name="carbs" type="number" min="0" step=".1" required></label><label>Gorduras<input name="fat" type="number" min="0" step=".1" required></label><label>Nome da unidade (opcional)<input name="portionName" placeholder="Ex.: ovo, castanha"></label><label>Quantidade por unidade (g/ml)<input name="portionAmount" type="number" min="0.1" step=".1" placeholder="Ex.: 50"></label><button class="primary span">Salvar alimento</button></form></article>
 <p class="notice">A base local inicial contém alimentos selecionados da TACO 4ª edição (NEPA/UNICAMP, 2011). Produtos industrializados vêm do Open Food Facts e podem conter dados incompletos ou informados por colaboradores.</p></section>
@@ -950,7 +950,7 @@ function parse(text){
     }
 
     // New catalog entries use explicit aliases so each preparation is matched independently.
-    const supportedNewTacoIds=new Set(['taco-088','taco-091','taco-109','taco-110','taco-078','taco-161','taco-222','taco-225','taco-448','taco-408','taco-376','taco-369','taco-577','taco-064','taco-070','taco-097','taco-098','taco-100','taco-107','taco-112','taco-115','taco-163','taco-164','taco-326','taco-327','taco-409','taco-449','taco-490','taco-095','taco-096','taco-101','taco-102','taco-103','taco-111','taco-117','taco-118','taco-119','taco-120','taco-126','taco-127','taco-129','taco-132','taco-134','taco-137','taco-138','taco-140','taco-142','taco-143','taco-144','taco-145','taco-149','taco-150','taco-152','taco-190','taco-200','taco-201','taco-203','taco-207','taco-208','taco-214','taco-215','taco-226','taco-229','taco-232','taco-235','taco-236','taco-237','taco-239','taco-242','taco-244','taco-247','taco-251','taco-342','taco-351','taco-352','taco-357','taco-358','taco-361','taco-362','taco-363','taco-364','taco-371','taco-372','taco-398','taco-399','taco-411','taco-413','taco-414','taco-302','taco-304','taco-273','taco-274','taco-275','taco-276','taco-277','taco-278','taco-311','taco-312','taco-313','taco-314','taco-315','taco-316','taco-317','taco-318','taco-319','taco-320','taco-321','taco-322','taco-341','taco-343','taco-344','taco-345','taco-346','taco-353','taco-354','taco-367','taco-368','taco-438','taco-439','taco-443','taco-453','taco-455','taco-456','taco-459','taco-462','taco-463','taco-464','taco-466','taco-467','taco-468','taco-469','taco-484','taco-485','taco-486','taco-487','taco-489','taco-557','taco-581','taco-582','taco-583','taco-584','taco-585','taco-586','taco-588','taco-589','taco-593','taco-594','taco-525','taco-526','taco-527','taco-528','taco-529','taco-530','taco-531','taco-532','taco-534','taco-535','taco-536','taco-537','taco-538','taco-539','taco-540','taco-541','taco-542','taco-543','taco-544','taco-545','taco-546','taco-547','taco-548','taco-549','taco-550','taco-552','taco-553','taco-554','taco-555','taco-556','tbca-BRC0395A','tbca-BRC1025B','tbca-BRC0684B','tbca-BRC0814A','tbca-BRC0324A','tbca-BRC0764B','tbca-BRC0792B','tbca-BRC1096B','tbca-BRC1043B','tbca-BRC0788B','tbca-BRC0711N']);
+    const supportedNewTacoIds=new Set(['taco-088','taco-091','taco-109','taco-110','taco-078','taco-161','taco-222','taco-225','taco-448','taco-408','taco-376','taco-369','taco-577','taco-064','taco-070','taco-097','taco-098','taco-100','taco-107','taco-112','taco-115','taco-163','taco-164','taco-326','taco-327','taco-409','taco-449','taco-490','taco-095','taco-096','taco-101','taco-102','taco-103','taco-111','taco-117','taco-118','taco-119','taco-120','taco-126','taco-127','taco-129','taco-132','taco-134','taco-137','taco-138','taco-140','taco-142','taco-143','taco-144','taco-145','taco-149','taco-150','taco-152','taco-190','taco-200','taco-201','taco-203','taco-207','taco-208','taco-214','taco-215','taco-226','taco-229','taco-232','taco-235','taco-236','taco-237','taco-239','taco-242','taco-244','taco-247','taco-251','taco-342','taco-351','taco-352','taco-357','taco-358','taco-361','taco-362','taco-363','taco-364','taco-371','taco-372','taco-398','taco-399','taco-411','taco-413','taco-414','taco-302','taco-304','taco-273','taco-274','taco-275','taco-276','taco-277','taco-278','taco-311','taco-312','taco-313','taco-314','taco-315','taco-316','taco-317','taco-318','taco-319','taco-320','taco-321','taco-322','taco-341','taco-343','taco-344','taco-345','taco-346','taco-353','taco-354','taco-367','taco-368','taco-438','taco-439','taco-443','taco-453','taco-455','taco-456','taco-459','taco-462','taco-463','taco-464','taco-466','taco-467','taco-468','taco-469','taco-484','taco-485','taco-486','taco-487','taco-489','taco-557','taco-581','taco-582','taco-583','taco-584','taco-585','taco-586','taco-588','taco-589','taco-593','taco-594','taco-525','taco-526','taco-527','taco-528','taco-529','taco-530','taco-531','taco-532','taco-534','taco-535','taco-536','taco-537','taco-538','taco-539','taco-540','taco-541','taco-542','taco-543','taco-544','taco-545','taco-546','taco-547','taco-548','taco-549','taco-550','taco-552','taco-553','taco-554','taco-555','taco-556','tbca-BRC0395A','tbca-BRC1025B','tbca-BRC0684B','tbca-BRC0814A','tbca-BRC0324A','tbca-BRC0764B','tbca-BRC0792B','tbca-BRC1096B','tbca-BRC1043B','tbca-BRC0788B','tbca-BRC0711N','tbca-BRC0043G','tbca-BRC0044G']);
     const tacoMatches=st.foods.filter(food=>supportedNewTacoIds.has(food.id)&&Array.isArray(food.aliases))
       .flatMap(food=>food.aliases.map(alias=>({food,alias:normalizeText(alias)})))
       .filter(match=>match.alias&&(' '+part+' ').includes(' '+match.alias+' '))
@@ -1148,7 +1148,7 @@ document.addEventListener('click',e=>{
   }
   const foodPick=e.target.closest('[data-food-pick]');
   if(foodPick){
-    const matches=st.foods.filter(f=>normalizeText(f.name+' '+(f.brand||'')+' '+(f.aliases||[]).join(' ')).includes(normalizeText($('#search').value)));
+    const matches=searchFoods($('#search').value,$('#foodCategoryFilter')?.value||'');
     const food=matches[Number(foodPick.dataset.foodPick)],row=foodPick.closest('.result');
     const qty=Number(row.querySelector('[data-food-qty]').value),measure=row.querySelector('[data-food-measure]').value;
     const portionAmount=Number(row.querySelector('[data-food-portion]')?.value);
@@ -1252,10 +1252,31 @@ function renderPortionFields(food,kind){
     (choices.length?'<small class="notice">Equivalências aproximadas; o peso varia conforme o tamanho e o preparo.</small>':'')+
     '</div>';
 }
+function searchFoods(query,category=''){
+  const normalizedQuery=normalizeText(query);
+  const tokens=normalizedQuery.split(/\\s+/).filter(Boolean);
+  return st.foods.map(food=>{
+    const name=normalizeText(food.name||'');
+    const aliases=(Array.isArray(food.aliases)?food.aliases:[]).map(normalizeText).filter(Boolean);
+    const brand=normalizeText(food.brand||'');
+    const searchable=[name,brand,...aliases].filter(Boolean).join(' ');
+    const words=searchable.split(/\\s+/);
+    if(category&&!(category==='__uncategorized'?!food.category:food.category===category))return null;
+    if(tokens.length&&!tokens.every(token=>words.some(word=>word===token||word.startsWith(token))))return null;
+    const exactAlias=aliases.includes(normalizedQuery);
+    const exactName=name===normalizedQuery;
+    const aliasStarts=normalizedQuery&&aliases.some(alias=>alias.startsWith(normalizedQuery));
+    const nameStarts=normalizedQuery&&name.startsWith(normalizedQuery);
+    const tokenScore=tokens.reduce((score,token)=>score+(words.includes(token)?20:0),0);
+    const score=(exactAlias?10000:0)+(exactName?9000:0)+(aliasStarts?5000:0)+(nameStarts?3000:0)+tokenScore;
+    return {food,score};
+  }).filter(Boolean)
+    .sort((a,b)=>b.score-a.score||a.food.name.localeCompare(b.food.name,'pt-BR'))
+    .map(entry=>entry.food);
+}
 function renderFoodResults(q){
   const category=$('#foodCategoryFilter')?.value||'';
-  const normalizedQuery=normalizeText(q);
-  const matches=st.foods.filter(f=>normalizeText(f.name+' '+(f.brand||'')+' '+(f.aliases||[]).join(' ')).includes(normalizedQuery)&&(category===''||(category==='__uncategorized'? !f.category:f.category===category)));
+  const matches=searchFoods(q,category);
   const count=$('#foodSearchCount');if(count)count.textContent=matches.length+' resultado(s) encontrado(s)';
   $('#results').innerHTML=matches.length?matches.map((f,i)=>{
     const portion=portionFor(f),household=householdPortionsFor(f);

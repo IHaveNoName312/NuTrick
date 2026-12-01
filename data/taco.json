@@ -4985,5 +4985,109 @@
       }
     ],
     "sourceNote": "Farinha de mandioca torrada, pouco óleo de soja, cebola, alho e sal."
+  },
+  {
+    "id": "tbca-BRC0044G",
+    "sourceCode": "BRC0044G",
+    "name": "Leite integral líquido, UHT (caixinha)",
+    "aliases": [
+      "leite integral uht",
+      "leite uht",
+      "leite de caixinha",
+      "leite longa vida",
+      "leite de vaca integral uht",
+      "leite integral liquido",
+      "leite integral",
+      "leite"
+    ],
+    "category": "Laticínios",
+    "basis": 100,
+    "unit": "ml",
+    "kcal": 65,
+    "protein": 2.35,
+    "carbs": 7.16,
+    "fat": 3.04,
+    "fiber": 0,
+    "sodium": 63.8,
+    "source": "TBCA, Food Research Center (FoRC), USP",
+    "sourceUrl": "https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=qQZaSyea0xFzF6Wq279NzQ%3D%3D",
+    "sourceStatus": "tbca",
+    "householdPortions": [
+      {
+        "name": "copo americano duplo",
+        "amount": 240,
+        "aliases": [
+          "copo americano duplo",
+          "copo de leite uht",
+          "copo de leite integral uht"
+        ],
+        "source": "TBCA, Food Research Center (FoRC), USP",
+        "sourceUrl": "https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=qQZaSyea0xFzF6Wq279NzQ%3D%3D",
+        "sourceNote": "A TBCA apresenta a medida caseira de copo americano duplo (240 mL)."
+      },
+      {
+        "name": "copo americano pequeno",
+        "amount": 165,
+        "aliases": [
+          "copo americano pequeno",
+          "copo pequeno de leite uht"
+        ],
+        "source": "TBCA, Food Research Center (FoRC), USP",
+        "sourceUrl": "https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=qQZaSyea0xFzF6Wq279NzQ%3D%3D",
+        "sourceNote": "A TBCA apresenta a medida caseira de copo americano pequeno (165 mL)."
+      }
+    ],
+    "sourceNote": "A TBCA apresenta os nutrientes por 100 g e medidas de 240 mL e 165 mL. Para permitir o registro em ml, o NuTrick usa equivalência operacional aproximada de 1 ml ≈ 1 g; marcas e densidades podem variar."
+  },
+  {
+    "id": "tbca-BRC0043G",
+    "sourceCode": "BRC0043G",
+    "name": "Leite integral líquido, pasteurizado",
+    "aliases": [
+      "leite integral pasteurizado",
+      "leite pasteurizado",
+      "leite de vaca integral pasteurizado",
+      "leite integral liquido pasteurizado",
+      "leite integral",
+      "leite"
+    ],
+    "category": "Laticínios",
+    "basis": 100,
+    "unit": "ml",
+    "kcal": 62,
+    "protein": 3.19,
+    "carbs": 4.8,
+    "fat": 3.39,
+    "fiber": 0,
+    "sodium": 63.8,
+    "source": "TBCA, Food Research Center (FoRC), USP",
+    "sourceUrl": "https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=urAaBhupTgQN9fiickq%2BKw%3D%3D",
+    "sourceStatus": "tbca",
+    "householdPortions": [
+      {
+        "name": "copo americano duplo",
+        "amount": 240,
+        "aliases": [
+          "copo americano duplo",
+          "copo de leite pasteurizado",
+          "copo de leite integral pasteurizado"
+        ],
+        "source": "TBCA, Food Research Center (FoRC), USP",
+        "sourceUrl": "https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=urAaBhupTgQN9fiickq%2BKw%3D%3D",
+        "sourceNote": "A TBCA apresenta a medida caseira de copo americano duplo (240 mL)."
+      },
+      {
+        "name": "copo americano pequeno",
+        "amount": 165,
+        "aliases": [
+          "copo americano pequeno",
+          "copo pequeno de leite pasteurizado"
+        ],
+        "source": "TBCA, Food Research Center (FoRC), USP",
+        "sourceUrl": "https://www.tbca.net.br/base-dados/int_composicao_alimentos.php?n0REd3kv7e86D%2BViXWYUnQ%3D%3D=urAaBhupTgQN9fiickq%2BKw%3D%3D",
+        "sourceNote": "A TBCA apresenta a medida caseira de copo americano pequeno (165 mL)."
+      }
+    ],
+    "sourceNote": "A TBCA apresenta os nutrientes por 100 g e medidas de 240 mL e 165 mL. Para permitir o registro em ml, o NuTrick usa equivalência operacional aproximada de 1 ml ≈ 1 g; marcas e densidades podem variar."
   }
 ]

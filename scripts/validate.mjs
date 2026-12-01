@@ -30,7 +30,8 @@ if (!html.includes("function householdPortionsFor(food)") ||
   throw new Error("Household portion references must be available in search, meal editor and natural-language parsing");
 }
 
-if (!html.includes('id="s-favoritos"') || !html.includes('data-save-favorite') || !html.includes('data-use-favorite') || !html.includes('data-remove-favorite') ||
+if (!html.includes("function searchFoods(query,category='')") || !html.includes("words.some(word=>word===token||word.startsWith(token))") || !html.includes("Ex.: leite integral, leite UHT, frango grelhado") ||
+    !html.includes('id="s-favoritos"') || !html.includes('data-save-favorite') || !html.includes('data-use-favorite') || !html.includes('data-remove-favorite') ||
     !html.includes("function renderFavorites()") || !html.includes("function saveMealAsFavorite(id)") ||
     !html.includes('[data-theme="dark"]') ||
     !html.includes('--card:#18231c') ||
@@ -44,7 +45,7 @@ if (!html.includes('id="s-favoritos"') || !html.includes('data-save-favorite') |
 }
 
 
-if (!Array.isArray(taco) || taco.length !== 209) throw new Error("TACO dataset must contain the expected 209 validated foods");
+if (!Array.isArray(taco) || taco.length !== 211) throw new Error("TACO dataset must contain the expected 209 validated foods");
 const ids = new Set();
 for (const food of taco) {
   if (!food.id || ids.has(food.id)) throw new Error(`Missing or duplicate food id: ${food.id}`);
@@ -124,7 +125,9 @@ const tbcaExpected = new Map([
   ["BRC1096B", [178, 2.06, 30.4, 6.03, 3.36, 230]],
   ["BRC1043B", [197, 3.79, 26.1, 9.09, 2.63, 279]],
   ["BRC0788B", [304, 4.56, 50.5, 10.1, 3.93, 248]],
-  ["BRC0711N", [365, 1.43, 86.4, 2.80, 6.51, 139]]
+  ["BRC0711N", [365, 1.43, 86.4, 2.80, 6.51, 139]],
+  ["BRC0043G", [62, 3.19, 4.80, 3.39, 0, 63.8]],
+  ["BRC0044G", [65, 2.35, 7.16, 3.04, 0, 63.8]]
 ]);
 for (const [code, expected] of tbcaExpected) {
   const food = taco.find(entry => entry.sourceCode === code);
@@ -169,6 +172,7 @@ const extract = (start, end) => {
 const normalizeCode = extract("function normalizeText(value)", "async function loadTacoData()");
 const offCode = extract("function offNumber(value)", "async function searchOFFProducts(term)");
 const portionCode = extract("function portionFor(food)", "function todayMeals()");
+const searchCode = extract("function searchFoods(query,category='')", "function renderFoodResults(q)");
 const rescaleCode = extract("function rescaleMealItemSnapshot(", "function saveMealEdits()");
 const findMealFoodCode = extract("function findFoodForMealItem(item)", "function renderMealEditorItems()");
 const diaryCode = extract("function formatDiaryDate", "function todayMeals()");
@@ -176,7 +180,7 @@ const backupCode = extract("function isRecord(value)", "function load()");
 const loadCode = extract("function load()", "function rollbackUnsavedState()");
 const saveCode = extract("function rollbackUnsavedState()", "let tacoReady=false;");
 const parserCode = extract("function parse(text)", "let pending=null;");
-new vm.Script("const seed=[]; const BACKUP_FORMAT_VERSION=1; const CURRENT_SCHEMA_VERSION=1; const STORAGE_KEY='nutrick-v1'; const RECOVERY_PREFIX='nutrick-recovery-v1-'; const RECOVERY_POINTER_KEY='nutrick-recovery-latest-v1'; const PREIMPORT_KEY='nutrick-pre-import-v1'; const PREIMPORT_ALT_KEY='nutrick-pre-import-alt-v1'; const PREMIGRATION_KEY='nutrick-pre-migration-v1'; let storageWriteBlocked=false; let recoveryRaw=null; let migrationBackupRaw=null; let storageRecoveryMessage=''; let tacoCatalog=[]; let lastSavedRaw=JSON.stringify(st); let lastStorageRaw=null;\n" + backupCode + "\n" + loadCode + "\n" + saveCode + "\n" + normalizeCode + "\n" + offCode + "\n" + portionCode + "\n" + diaryCode + "\n" + rescaleCode + "\n" + findMealFoodCode + "\n" + parserCode + "\nthis.parseForTest = parse; this.calcForTest = calc; this.rescaleMealItemSnapshotForTest = rescaleMealItemSnapshot; this.findFoodForMealItemForTest = findFoodForMealItem; this.formatQuantityForTest = formatQuantity; this.householdPortionsForTest = householdPortionsFor; this.isCatalogFoodForTest = isCatalogFood; this.matchHouseholdMeasureForTest = matchHouseholdMeasure; this.mapOFFForTest = mapOFFProduct; this.mapOFFResponseForTest = mapOFFResponse; this.sumForTest = sum; this.formatNutrientTotalForTest = formatNutrientTotal; this.formatGoalTotalForTest = formatGoalTotal; this.validateStateForTest = validateStateShape; this.unwrapBackupForTest = unwrapAndValidateBackup; this.commitImportForTest = commitImportedBackup; this.restorePreImportForTest = restorePreImportBackup; this.loadStateForTest = load; this.getRollbackRawForTest = getPreImportBackupRaw; this.getRecoveryRawForTest = () => recoveryRaw; this.saveForTest = save; this.setStorageProtectionForTest = value => { storageWriteBlocked=value; }; this.setStorageSnapshotForTest = value => { lastStorageRaw=value; }; this.createDefaultStateForTest = createDefaultState; this.setTacoCatalogForTest = value => { tacoCatalog=value; }; this.refreshSavedSnapshotForTest = () => { lastSavedRaw=JSON.stringify(persistedState(st)); }; this.persistedStateForTest = persistedState; this.getMigrationBackupForTest = () => migrationBackupRaw; this.isStorageBlockedForTest = () => storageWriteBlocked; this.groupMealsByDateForTest = groupMealsByDate; this.sortRecordsByDateNewestFirstForTest = sortRecordsByDateNewestFirst; this.removeMealByIdForTest = removeMealById; this.formatDiaryDateForTest = formatDiaryDate; this.createRecordIdForTest = createRecordId; this.favoriteFromMealForTest = favoriteFromMeal; this.mealFromFavoriteForTest = mealFromFavorite;").runInContext(testContext);
+new vm.Script("const seed=[]; const BACKUP_FORMAT_VERSION=1; const CURRENT_SCHEMA_VERSION=1; const STORAGE_KEY='nutrick-v1'; const RECOVERY_PREFIX='nutrick-recovery-v1-'; const RECOVERY_POINTER_KEY='nutrick-recovery-latest-v1'; const PREIMPORT_KEY='nutrick-pre-import-v1'; const PREIMPORT_ALT_KEY='nutrick-pre-import-alt-v1'; const PREMIGRATION_KEY='nutrick-pre-migration-v1'; let storageWriteBlocked=false; let recoveryRaw=null; let migrationBackupRaw=null; let storageRecoveryMessage=''; let tacoCatalog=[]; let lastSavedRaw=JSON.stringify(st); let lastStorageRaw=null;\n" + backupCode + "\n" + loadCode + "\n" + saveCode + "\n" + normalizeCode + "\n" + offCode + "\n" + portionCode + "\n" + searchCode + "\n" + diaryCode + "\n" + rescaleCode + "\n" + findMealFoodCode + "\n" + parserCode + "\nthis.parseForTest = parse; this.calcForTest = calc; this.rescaleMealItemSnapshotForTest = rescaleMealItemSnapshot; this.findFoodForMealItemForTest = findFoodForMealItem; this.formatQuantityForTest = formatQuantity; this.householdPortionsForTest = householdPortionsFor; this.isCatalogFoodForTest = isCatalogFood; this.matchHouseholdMeasureForTest = matchHouseholdMeasure; this.mapOFFForTest = mapOFFProduct; this.mapOFFResponseForTest = mapOFFResponse; this.sumForTest = sum; this.formatNutrientTotalForTest = formatNutrientTotal; this.formatGoalTotalForTest = formatGoalTotal; this.validateStateForTest = validateStateShape; this.unwrapBackupForTest = unwrapAndValidateBackup; this.commitImportForTest = commitImportedBackup; this.restorePreImportForTest = restorePreImportBackup; this.loadStateForTest = load; this.getRollbackRawForTest = getPreImportBackupRaw; this.getRecoveryRawForTest = () => recoveryRaw; this.saveForTest = save; this.setStorageProtectionForTest = value => { storageWriteBlocked=value; }; this.setStorageSnapshotForTest = value => { lastStorageRaw=value; }; this.createDefaultStateForTest = createDefaultState; this.setTacoCatalogForTest = value => { tacoCatalog=value; }; this.refreshSavedSnapshotForTest = () => { lastSavedRaw=JSON.stringify(persistedState(st)); }; this.persistedStateForTest = persistedState; this.getMigrationBackupForTest = () => migrationBackupRaw; this.isStorageBlockedForTest = () => storageWriteBlocked; this.groupMealsByDateForTest = groupMealsByDate; this.sortRecordsByDateNewestFirstForTest = sortRecordsByDateNewestFirst; this.removeMealByIdForTest = removeMealById; this.formatDiaryDateForTest = formatDiaryDate; this.createRecordIdForTest = createRecordId; this.searchFoodsForTest = searchFoods; this.favoriteFromMealForTest = favoriteFromMeal; this.mealFromFavoriteForTest = mealFromFavorite;").runInContext(testContext);
 const parseForTest = testContext.parseForTest;
 const deterministicParserKnown = parseForTest("150 g arroz cozido");
 if (deterministicParserKnown.items.length !== 1 || deterministicParserKnown.questions.length !== 0 ||
@@ -221,9 +225,23 @@ const sortRecordsByDateNewestFirstForTest = testContext.sortRecordsByDateNewestF
 const removeMealByIdForTest = testContext.removeMealByIdForTest;
 const formatDiaryDateForTest = testContext.formatDiaryDateForTest;
 const createRecordIdForTest = testContext.createRecordIdForTest;
+const searchFoodsForTest = testContext.searchFoodsForTest;
 const favoriteFromMealForTest = testContext.favoriteFromMealForTest;
 const mealFromFavoriteForTest = testContext.mealFromFavoriteForTest;
 
+const milkSearch = searchFoodsForTest("leite integral", "");
+if (milkSearch.length < 2 ||
+    !["tbca-BRC0043G","tbca-BRC0044G"].every(id => milkSearch.slice(0,2).some(food => food.id === id))) {
+  throw new Error("A multiword search for leite integral must rank both liquid milk references before powdered milk");
+}
+const reversedMilkSearch = searchFoodsForTest("integral leite", "");
+if (!["tbca-BRC0043G","tbca-BRC0044G"].every(id => reversedMilkSearch.slice(0,2).some(food => food.id === id))) {
+  throw new Error("Food search must find all words regardless of their order");
+}
+const partialMilkSearch = searchFoodsForTest("leite uht", "");
+if (partialMilkSearch[0]?.id !== "tbca-BRC0044G") {
+  throw new Error("Food search must surface UHT milk when the user searches for leite uht");
+}
 const groupedHistory = groupMealsByDateForTest([
   { id: "older-lunch", date: "2026-11-25", items: [] },
   { id: "newer-breakfast", date: "2026-11-26", items: [] },
@@ -466,7 +484,9 @@ const newProteinCases = [
   ["100 g de tofu", "taco-584", 64],
   ["100 g de tremoco em conserva", "taco-586", 121],
   ["100 g de castanha de caju", "taco-588", 570],
-  ["100 g de linhaca", "taco-594", 495]
+  ["100 g de linhaca", "taco-594", 495],
+  ["100 ml de leite integral UHT", "tbca-BRC0044G", 65],
+  ["100 ml de leite integral pasteurizado", "tbca-BRC0043G", 62]
 ];
 for (const [description, foodId, expectedKcal] of newProteinCases) {
   const result = parseForTest(description);
@@ -485,8 +505,11 @@ if (unspecifiedBeefPreparation.items.length || !unspecifiedBeefPreparation.quest
   throw new Error("Beef cuts without preparation must not be classified by guessing");
 }
 const completePowderedMilk = tacoFoods.find(food => food.id === "taco-459");
-if (!completePowderedMilk || completePowderedMilk.kcal !== 497 || tacoFoods.some(food => food.id === "taco-458")) {
-  throw new Error("The catalogue must include complete powdered milk values but must not invent missing liquid whole-milk macros");
+const liquidUhtMilk = tacoFoods.find(food => food.id === "tbca-BRC0044G");
+const liquidPasteurizedMilk = tacoFoods.find(food => food.id === "tbca-BRC0043G");
+if (!completePowderedMilk || completePowderedMilk.kcal !== 497 || tacoFoods.some(food => food.id === "taco-458") ||
+    !liquidUhtMilk || liquidUhtMilk.kcal !== 65 || !liquidPasteurizedMilk || liquidPasteurizedMilk.kcal !== 62) {
+  throw new Error("The catalogue must keep powdered, UHT liquid and pasteurized liquid milk as distinct sourced references");
 }
 const preparedRecipeCases = [
   ["100 g de arroz carreteiro", "taco-526", 154],
@@ -1340,16 +1363,16 @@ const workerContext = vm.createContext({
   fetch: request => workerFetch(request)
 });
 new vm.Script(serviceWorker, { filename: "NuTrick-service-worker.js" }).runInContext(workerContext);
-if (!serviceWorker.includes('nutrick-v0.6.25-cache')) {
+if (!serviceWorker.includes('nutrick-v0.6.26-cache')) {
   throw new Error("Service worker cache version must be bumped when the app shell changes");
 }
 let installWait = null;
 workerListeners.get("install")({ waitUntil(promise) { installWait = promise; } });
 await installWait;
-if (!skipWaitingCalled || !workerCacheData.has("nutrick-v0.6.25-cache")) {
+if (!skipWaitingCalled || !workerCacheData.has("nutrick-v0.6.26-cache")) {
   throw new Error("Service worker install must precache the app shell before activation");
 }
-const installedEntries = workerCacheData.get("nutrick-v0.6.25-cache");
+const installedEntries = workerCacheData.get("nutrick-v0.6.26-cache");
 for (const path of ["index.html", "manifest.webmanifest", "data/taco.json"]) {
   if (![...installedEntries.keys()].some(key => key.endsWith("/" + path))) {
     throw new Error("Offline app shell is missing a required asset: " + path);
@@ -1375,7 +1398,7 @@ async function dispatchWorkerFetch(request) {
 const appRequest = { method: "GET", url: appScope + "index.html", mode: "navigate" };
 const onlineResponse = await dispatchWorkerFetch(appRequest);
 if (!onlineResponse || onlineResponse.body !== "network response" ||
-    (await workerCaches.open("nutrick-v0.6.25-cache")).match(appRequest) === null) {
+    (await workerCaches.open("nutrick-v0.6.26-cache")).match(appRequest) === null) {
   throw new Error("Successful online responses must be cached for later offline use");
 }
 workerFetch = async () => { throw new Error("Simulated offline network"); };
