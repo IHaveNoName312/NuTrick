@@ -1254,17 +1254,17 @@ function renderPortionFields(food,kind){
 }
 function searchFoods(query,category=''){
   const normalizedQuery=normalizeText(query);
-  const tokens=normalizedQuery.split(/\\s+/).filter(Boolean);
+  const tokens=normalizedQuery.split(/\s+/).filter(Boolean);
   return st.foods.map(food=>{
     const name=normalizeText(food.name||'');
     const aliases=(Array.isArray(food.aliases)?food.aliases:[]).map(normalizeText).filter(Boolean);
     const brand=normalizeText(food.brand||'');
     const searchable=[name,brand,...aliases].filter(Boolean).join(' ');
-    const words=searchable.split(/\\s+/);
+    const words=searchable.split(/\s+/);
     if(category&&!(category==='__uncategorized'?!food.category:food.category===category))return null;
     if(tokens.length&&!tokens.every(token=>words.some(word=>word===token||word.startsWith(token))))return null;
     const exactAlias=aliases.includes(normalizedQuery);
-    const exactAliasWords=aliases.some(alias=>{const aliasWords=alias.split(/\\s+/);return aliasWords.length===tokens.length&&tokens.every(token=>aliasWords.includes(token))});
+    const exactAliasWords=aliases.some(alias=>{const aliasWords=alias.split(/\s+/);return aliasWords.length===tokens.length&&tokens.every(token=>aliasWords.includes(token))});
     const exactName=name===normalizedQuery;
     const aliasStarts=normalizedQuery&&aliases.some(alias=>alias.startsWith(normalizedQuery));
     const nameStarts=normalizedQuery&&name.startsWith(normalizedQuery);
