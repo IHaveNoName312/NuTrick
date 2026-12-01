@@ -1264,11 +1264,12 @@ function searchFoods(query,category=''){
     if(category&&!(category==='__uncategorized'?!food.category:food.category===category))return null;
     if(tokens.length&&!tokens.every(token=>words.some(word=>word===token||word.startsWith(token))))return null;
     const exactAlias=aliases.includes(normalizedQuery);
+    const exactAliasWords=aliases.some(alias=>{const aliasWords=alias.split(/\\s+/);return aliasWords.length===tokens.length&&tokens.every(token=>aliasWords.includes(token))});
     const exactName=name===normalizedQuery;
     const aliasStarts=normalizedQuery&&aliases.some(alias=>alias.startsWith(normalizedQuery));
     const nameStarts=normalizedQuery&&name.startsWith(normalizedQuery);
     const tokenScore=tokens.reduce((score,token)=>score+(words.includes(token)?20:0),0);
-    const score=(exactAlias?10000:0)+(exactName?9000:0)+(aliasStarts?5000:0)+(nameStarts?3000:0)+tokenScore;
+    const score=(exactAlias?10000:exactAliasWords?9500:0)+(exactName?9000:0)+(aliasStarts?5000:0)+(nameStarts?3000:0)+tokenScore;
     return {food,score};
   }).filter(Boolean)
     .sort((a,b)=>b.score-a.score||a.food.name.localeCompare(b.food.name,'pt-BR'))
